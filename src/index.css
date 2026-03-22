@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --applied: #4f8ef7;
+  --applied-bg: rgba(79,142,247,0.12);
+  --interviewing: #f0b429;
+  --interviewing-bg: rgba(240,180,41,0.12);
+  --offer: #0dd68b;
+  --offer-bg: rgba(13,214,139,0.12);
+  --rejected: #f7645a;
+  --rejected-bg: rgba(247,100,90,0.12);
+  --accent: #f0b429;
+  --surface: #0d0d1a;
+  --card: #111122;
+  --border: rgba(255,255,255,0.07);
+  --border-h: rgba(255,255,255,0.14);
+  --muted: #5a5a7a;
+  --subtle: #1a1a30;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #07070e;
+  color: #eeeef8;
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 15%, rgba(79,142,247,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 85%, rgba(240,180,41,0.04) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+#root { position: relative; z-index: 1; }
+
+.font-display { font-family: 'Bebas Neue', sans-serif !important; }
+.font-mono    { font-family: 'JetBrains Mono', monospace !important; }
+
+/* Card animation */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-animate { animation: cardIn 0.35s cubic-bezier(0.4,0,0.2,1) both; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--subtle); border-radius: 3px; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-h);
+  color: #eeeef8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; letter-spacing: 0.08em;
+  padding: 10px 20px; border-radius: 8px;
+  z-index: 2000; pointer-events: none; white-space: nowrap;
+  opacity: 0; transform: translateX(-50%) translateY(8px);
+  transition: all 0.25s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Card hover actions */
+.card-actions { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.job-card:hover .card-actions { opacity: 1; pointer-events: all; }
+.job-card:hover .accent-line { width: 4px !important; }
